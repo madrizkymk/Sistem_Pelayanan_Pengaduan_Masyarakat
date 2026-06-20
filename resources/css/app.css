@@ -88,10 +88,16 @@
 
     /* Cards */
     .kt-card {
-        @apply rounded-xl border border-slate-200 bg-white shadow-sm p-6;
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm p-6 transition duration-200 ease-in-out;
+    }
+    .kt-card:hover,
+    .kt-card-panel:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        border-color: #cbd5e1;
     }
     .kt-card-panel {
-        @apply rounded-xl border border-slate-200 bg-white shadow-sm p-5;
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm p-5 transition duration-200 ease-in-out;
     }
     .kt-card-lg {
         @apply rounded-xl border border-slate-200 bg-white shadow-sm p-8;
@@ -148,6 +154,9 @@
     /* Buttons */
     .kt-btn {
         @apply inline-flex items-center justify-center px-5 py-3 rounded-2xl font-semibold transition duration-200 ease-in-out focus:outline-none focus:ring-2;
+    }
+    .kt-btn:hover {
+        transform: translateY(-0.5px);
     }
     .kt-btn-primary {
         @apply kt-btn shadow-subtle;
@@ -216,7 +225,7 @@
 
     /* Sidebar link (used in layouts/app.blade.php) */
     .sidebar-link {
-        @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-slate-100 transition font-medium text-sm;
+        @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition font-medium text-sm;
     }
 
     .sidebar-link svg {

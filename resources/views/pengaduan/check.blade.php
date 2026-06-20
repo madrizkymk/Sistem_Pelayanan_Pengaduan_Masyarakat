@@ -4,8 +4,8 @@
   <div class="mx-auto max-w-3xl space-y-6">
     <div class="kt-card p-8">
       <div class="mb-6 text-center">
-        <h1 class="text-2xl font-semibold text-[var(--kt-primary)]">Cek Status Pengaduan</h1>
-        <p class="mt-2 text-sm kt-muted">Masukkan nomor pengaduan untuk melihat status dan riwayat tindak lanjut.</p>
+        <h1 class="text-2xl font-semibold text-slate-900">Cek Status Pengaduan</h1>
+        <p class="mt-2 text-sm text-slate-500">Masukkan nomor pengaduan untuk melihat status dan riwayat tindak lanjut.</p>
       </div>
 
       @if (session('message'))
@@ -29,8 +29,20 @@
       </form>
 
       @if (isset($notFound) && $notFound)
-        <div class="mt-6">
-          <x-alert type="error">Nomor pengaduan tidak ditemukan.</x-alert>
+        <div class="mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-slate-400" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M12 6a7 7 0 100 14 7 7 0 000-14z" />
+          </svg>
+          <h3 class="mt-4 text-lg font-semibold text-slate-900">Nomor tidak ditemukan</h3>
+          <p class="mt-2 text-sm text-slate-500">Periksa kembali nomor pengaduan atau kirim pengaduan baru jika belum
+            memiliki nomor.</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <a href="{{ route('pengaduan.create') }}" class="kt-btn kt-btn-primary w-full sm:w-auto">Kirim Pengaduan
+              Baru</a>
+            <a href="{{ route('pengaduan.cek.form') }}" class="kt-btn kt-btn-secondary w-full sm:w-auto">Cek Lagi</a>
+          </div>
         </div>
       @endif
 
@@ -73,8 +85,10 @@
           <div>
             <h3 class="text-lg font-semibold text-slate-900">Riwayat Tindak Lanjut</h3>
             @if ($tindakLanjuts->isEmpty())
-              <div class="mt-3 rounded-xl bg-white border border-slate-200 p-4 text-sm text-slate-700">Belum ada tindak
-                lanjut.</div>
+              <div class="mt-3 rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-700">
+                <p class="font-semibold text-slate-900">Belum ada tindak lanjut</p>
+                <p class="mt-2 text-slate-500">Laporan ini belum memiliki pembaruan tindak lanjut saat ini.</p>
+              </div>
             @else
               <ul class="mt-3 space-y-3">
                 @foreach ($tindakLanjuts as $t)
