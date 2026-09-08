@@ -21,12 +21,8 @@
     <header class="kt-card p-6 mb-10 shadow-subtle">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p class="text-xs uppercase tracking-[0.3em] kt-muted">Karang Taruna Kampung Makasar</p>
-          <h1 class="text-2xl font-semibold text-[var(--kt-primary)]">Sistem Pengaduan Masyarakat</h1>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="{{ url('/pengaduan') }}" class="kt-btn kt-btn-primary">Kirim Pengaduan</a>
-          <a href="{{ route('pengaduan.cek.form') }}" class="kt-btn kt-btn-ghost">Cek Status</a>
+          <p class="text-sm uppercase font-medium tracking-[0.3em] kt-muted">Karang Taruna Kampung Makasar</p>
+          <h1 class="text-3xl font-bold text-[var(--kt-primary)]">Sistem Pengaduan Masyarakat</h1>
         </div>
       </div>
     </header>

@@ -98,7 +98,7 @@
                         <div class="text-sm kt-muted">{{ $t->created_at->format('d M Y H:i') }}</div>
                         <div class="mt-1 font-medium text-[var(--kt-text)]">{{ $t->catatan }}</div>
                         @if ($t->user)
-                          <div class="mt-2 text-sm kt-muted">Ditangani oleh: {{ $t->user->name }}</div>
+                          <div class="mt-2 text-sm kt-muted">Ditangani oleh: {{ optional($t->user)->name ?? '-' }}</div>
                         @endif
                       </div>
                       <div class="ml-4">

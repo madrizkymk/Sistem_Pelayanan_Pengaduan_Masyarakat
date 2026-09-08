@@ -78,7 +78,7 @@
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p class="font-medium text-slate-900">{{ $tindakLanjut->user->name }}</p>
+                <p class="font-medium text-slate-900">{{ optional($tindakLanjut->user)->name ?? '-' }}</p>
                 <p class="text-slate-500">{{ $tindakLanjut->created_at->format('d M Y H:i') }}</p>
               </div>
               <span class="kt-badge status-{{ $tindakLanjut->status }}">

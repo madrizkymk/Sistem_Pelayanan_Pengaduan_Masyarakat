@@ -8,9 +8,9 @@
           <span
             class="inline-flex rounded-full bg-slate-100 px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.35em] text-slate-600">Pelayanan
             Masyarakat</span>
-          <h1 class="text-5xl font-semibold tracking-tight text-[var(--kt-text)] sm:text-6xl">Ajukan pengaduan dan pantau
-            tindak lanjut secara mudah, cepat, dan transparan.</h1>
-          <p class="max-w-2xl text-lg leading-8 text-slate-600">Sistem Pengaduan Masyarakat menyediakan pengalaman
+          <h1 class="text-5xl font-semibold tracking-tight text-[var(--kt-text)] sm:text-6xl">Ajukan dan pantau pengaduan
+            Anda secara mudah dan cepat.</h1>
+          <p class="max-w-2xl text-lg leading-8 text-slate-600">Sistem Pengaduan Masyarakat menyediakan
             pelaporan yang sederhana untuk warga, dengan tampilan yang ramah, proses yang jelas, dan status yang dapat
             dilihat kapan saja.</p>
           <div class="flex flex-col gap-4 sm:flex-row">

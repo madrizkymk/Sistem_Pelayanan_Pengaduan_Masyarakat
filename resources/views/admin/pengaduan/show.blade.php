@@ -6,7 +6,7 @@
         <p class="mt-1 text-sm text-gray-500">Tinjau data pelapor dan verifikasi pengaduan.</p>
       </div>
       <div class="flex items-center gap-2">
-        <a href="{{ route('admin.pengaduan.index') }}" class="kt-btn kt-btn-ghost">Kembali ke daftar</a>
+        <a href="{{ route('admin.pengaduan.index') }}" class="kt-btn kt-btn-ghost">Kembali</a>
       </div>
     </div>
   </x-slot>
@@ -67,7 +67,7 @@
           @if ($pengaduan->bidang)
             <div>
               <p class="font-medium text-slate-900">Bidang</p>
-              <p>{{ $pengaduan->bidang->name }}</p>
+              <p>{{ optional($pengaduan->bidang)->name ?? '-' }}</p>
             </div>
           @endif
         </div>
