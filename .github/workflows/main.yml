@@ -1,14 +1,34 @@
-name: Test Self Hosted Runner
+name: Deploy Laravel
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
-  test-runner:
+  deploy:
     runs-on: self-hosted
+
     steps:
-      - name: Check runner
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Deploy application
         run: |
-          whoami
-          pwd
-          php -v
+          set -e
+
+          TARGET="/home/rizky/web/p.marizagira.my.id/public_html"
+
+          cp -a "$GITHUB_WORKSPACE"/. "$TARGET"/
+
+          cd "$TARGET"
+
+          composer install --no-dev --optimize-autoloader --no-interaction
+
+          if [ ! -f .env ]; then
+            cp .env.example .env
+            php artisan key:generate --force
+          fi
+
+          php artisan optimize:clear
