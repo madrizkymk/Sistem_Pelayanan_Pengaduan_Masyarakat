@@ -20,7 +20,7 @@ jobs:
 
           TARGET="/home/rizky/web/p.marizagira.my.id/public_html"
 
-          cp -a "$GITHUB_WORKSPACE"/. "$TARGET"/
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} "$TARGET"/ \;
 
           cd "$TARGET"
 
